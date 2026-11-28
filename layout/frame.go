@@ -128,6 +128,34 @@ func (f Frame) BodyWidth() int {
 	return NewFrame(f.Width).Width
 }
 
+// Surface is a solid-background rendering context for inline panel content.
+type Surface struct {
+	Width int
+	Style lipgloss.Style
+}
+
+// NewSurface creates a background-filled surface at width terminal cells.
+func NewSurface(width int, background lipgloss.TerminalColor) Surface {
+	if width <= 0 {
+		width = theme.BodyWidth
+	}
+	return Surface{Width: width, Style: lipgloss.NewStyle().Width(width).Background(background)}
+}
+
+// Render paints every line, including trailing spaces, across the surface width.
+func (s Surface) Render(content string) string {
+	lines := strings.Split(content, "\n")
+	for i, line := range lines {
+		lines[i] = s.Style.Render(line)
+	}
+	return strings.Join(lines, "\n")
+}
+
+// Gap returns a background-filled blank line spanning the surface width.
+func (s Surface) Gap() string {
+	return s.Style.Render(strings.Repeat(" ", s.Width))
+}
+
 // Spread lays left and right on one line with the gap between them padded so
 // the line is exactly width cells (theme.BodyWidth when width <= 0). When both
 // sides cannot fit, the right side wins: left is truncated with an ellipsis
