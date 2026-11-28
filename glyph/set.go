@@ -92,6 +92,12 @@ func (g Set) Google() string { return g.of(google) }
 // Diamond renders the diamond in this set's mode.
 func (g Set) Diamond() string { return g.of(diamond) }
 
+// Star renders the star glyph in this set's mode.
+func (g Set) Star() string { return g.of(star) }
+
+// Rocket renders the rocket glyph in this set's mode.
+func (g Set) Rocket() string { return g.of(rocket) }
+
 // History renders the history icon in this set's mode.
 func (g Set) History() string { return g.of(history) }
 

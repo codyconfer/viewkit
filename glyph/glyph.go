@@ -144,6 +144,8 @@ var (
 	user        = Variants{"", "◆", ">"}
 	signOut     = Variants{"", "⏻", ">"}
 	clock       = Variants{"", "◰", ">"}
+	star        = Variants{"", "✦", "*"}
+	rocket      = Variants{"", "🚀", ">"}
 )
 
 // StatusOK returns the healthy status dot for the current mode.
@@ -184,6 +186,12 @@ func Google() string { return google.String() }
 
 // Diamond returns the diamond glyph for the current mode.
 func Diamond() string { return diamond.String() }
+
+// Star returns a star glyph for the current mode.
+func Star() string { return star.String() }
+
+// Rocket returns a rocket glyph for the current mode.
+func Rocket() string { return rocket.String() }
 
 // History returns the history/recent-activity glyph for the current mode.
 func History() string { return history.String() }
