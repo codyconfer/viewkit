@@ -8,9 +8,17 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      go-dependencies:
+      go-major:
         patterns:
           - "*"
+        update-types:
+          - major
+      go-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: "/"
@@ -19,6 +27,14 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      github-actions:
+      github-actions-major:
         patterns:
           - "*"
+        update-types:
+          - major
+      github-actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
